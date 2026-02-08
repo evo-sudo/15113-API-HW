@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guess the Pokémon — Battle Mode</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>Guess the Pokémon</h1>
+        <p class="sub">A Pokémon-style battle guessing game powered by PokéAPI.</p>
+      </div>
+
+      <div class="scorebox">
+        <div class="stat">
+          <div class="label">Score</div>
+          <div id="score" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Streak</div>
+          <div id="streak" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Round Pts</div>
+          <div id="roundPoints" class="value">100</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+
+      <section class="battleCard">
+        <div class="battleTop">
+          <span class="battleTitle">Battle</span>
+          <span id="roundStatus" class="battleStatus">Click New Round to begin.</span>
+        </div>
+
+        <div class="battlefield">
+          <div id="loadingOverlay" class="overlay hidden">Loading…</div>
+
+          <div class="side player">
+            <div class="namePlate">
+              <div class="plateLabel">Your Pokémon</div>
+              <div id="yourName" class="plateValue">???</div>
+            </div>
+            <div class="platform youPlat"></div>
+            <img id="yourImg" class="pokeSprite silhouette hiddenSprite" alt="" />
+            <div id="placeholder" class="placeholder">Click <b>New Round</b></div>
+          </div>
+
+          <div class="side opponent">
+            <div class="namePlate">
+              <div class="plateLabel">Opponent</div>
+              <div id="oppName" class="plateValue">—</div>
+            </div>
+            <div class="platform oppPlat"></div>
+            <img id="oppImg" class="pokeSprite hiddenSprite" alt="" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="newBtn" class="btn primary">New Round</button>
+          <button id="revealBtn" class="btn">Reveal</button>
+
+          <div class="guessRow">
+            <input id="guessInput" placeholder="Guess your Pokémon…" autocomplete="off" />
+            <button id="submitBtn" class="btn primary">Submit</button>
+          </div>
+        </div>
+
+        <p id="msg" class="msg"></p>
+
+        <div class="hintPanel">
+          <h2>Hints</h2>
+          <div class="hintBtns">
+            <button id="hintGenBtn" class="btn small">Generation (-10)</button>
+            <button id="hintTypeBtn" class="btn small">Type(s) (-15)</button>
+            <button id="hintDexBtn" class="btn small">Pokédex (-20)</button>
+          </div>
+
+          <div class="hints">
+            <p><b>Gen:</b> <span id="hintGen">—</span></p>
+            <p><b>Types:</b> <span id="hintTypes">—</span></p>
+            <p><b>Dex:</b> <span id="hintDex">—</span></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="infoCard">
+        <h2>Reveal</h2>
+        <div class="revealBlock">
+          <p><b>Name:</b> <span id="revealName">—</span></p>
+          <p><b>Types:</b> <span id="revealTypes">—</span></p>
+        </div>
+        <div id="statsBars" class="statsBox"></div>
+      </aside>
+
+    </section>
+
+    <footer class="foot">
+      Data from PokéAPI — public API, no authentication required.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

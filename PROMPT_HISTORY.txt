@@ -1,0 +1,3 @@
+1.Generate a pokemon-style "Guess that Pokémon" web app that uses a public API to fetch random pokemon data and display a silhouette for users to guess.
+2. Add a hint feature that gives the pokemon type, Generation, and pokedex desc
+3.generate me a stadium that resembles pokemon but it doesn't have to include any pokemon (This is a brief summary as there was a lot going into the design of the page)
